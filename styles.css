@@ -1,0 +1,65 @@
+/* ============================================================================
+   CORPORATE STAFFING SERVICES (C.S.S) — per-business sheet (Round 1 rebuild,
+   2026-12-23). Loaded after base.css + archetype.css (F2 · P1 Boardroom Grid).
+   Sets C.S.S's FULL token set (SYSTEM.md §6 lever 1) and font pairing.
+
+   Palette: Sentinel theme line was MATCH — the firm's corporate blue #14508c
+   is kept as the primary and deepened; cool blue-grey alt sections; the one
+   restrained accent is a deep teal (NOT the P1 pilot's brass — Seal keeps
+   brass; siblings must differ, SYSTEM.md §6).
+   Pairing: Sora + Public Sans — changed 2026-12-23 under the Sentinel
+   re-audit twin-fix (the original pairing duplicated the Janta Kenya build;
+   Seal runs Fraunces + Inter and DMC / MN Cliff run Source Serif 4 + Libre
+   Franklin, so Sora + Public Sans is the F2-list pairing no P1 sibling
+   carries).
+   ========================================================================== */
+
+:root{
+  --ink:#15222d;
+  --ink-soft:#2e4356;
+  --muted:#5a6e80;
+  --brand:#14508c;          /* the firm's corporate blue — MATCH, kept */
+  --brand-dark:#0c3a68;
+  --brand-ink:#ffffff;
+  --accent:#0e7a6d;         /* deep teal — one restrained accent */
+  --accent-ink:#ffffff;
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --alt:#eef3f7;            /* cool blue-grey alt sections */
+  --line:#d3dde6;
+  --font-display:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:8px;             /* squared boardroom corners (archetype register) */
+  --radius-lg:12px;
+  --hero-bg:#0c3a68;
+  --hero-ink:#eef5fb;
+  --footer-bg:#0a2c4f;
+  --footer-ink:#d7e5f1;
+}
+
+/* Hero: level deep-blue field (the P1 pilot runs a 155deg navy gradient —
+   this build's flatter field + pale-steel kicker is a deliberate lever
+   change), and the hero figure carries a teal edge rule. */
+.hero{background:var(--brand-dark)}
+.hero .kicker{color:#bcd6ee}
+.hero--split figure img{border-left:5px solid var(--accent)}
+
+/* Trust strip: items keep the archetype's divided agenda rhythm; numerals
+   run in the deepened brand blue. */
+.trust-item strong{color:var(--brand-dark)}
+
+/* Open-roles teaser: role rows borrow the menu-list rhythm; the sector /
+   location meta sits under the role name. */
+.job-meta{display:block;font-weight:400;color:var(--muted);font-size:.92rem}
+.jobs-foot{margin-top:1.1rem;color:var(--muted)}
+.jobs-foot a{font-weight:700}
+
+/* Service cards: evidenced detail lines (dedicated phone lines per service) */
+.card ul{margin:.6rem 0 0;padding-left:1.1rem;color:var(--muted)}
+.card ul li{margin:.25rem 0}
+
+/* Gallery figures: captions sit under each frame */
+.gallery figure{margin:0}
+
+/* Visit block: directions button spacing */
+.visit-actions{margin-top:1.2rem}

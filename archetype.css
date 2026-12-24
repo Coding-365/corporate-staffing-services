@@ -1,0 +1,72 @@
+/* ============================================================================
+   ARCHETYPE F2 · P1 — BOARDROOM GRID (v1, created 2026-12-23, pilot: Seal Associates)
+   Family: F2 Professional & Advisory (CPA/audit/tax, valuers, recruitment/HR,
+   architects, forex). Register: corporate competence — credentials,
+   affiliations and process do the persuading.
+   See SYSTEM.md §5 (F2) and §7 (Seal direction anchors this family's tokens).
+
+   This sheet defines the FULL P1 token set over base.css (no magenta may
+   survive) plus the P1 component variants. A business sheet (styles.css,
+   loaded after this file) re-sets the full token set with that business's
+   own values and font pairing — siblings must not share the same combination
+   (SYSTEM.md §6).
+   ========================================================================== */
+
+/* ---------- P1 token set (family defaults — navy/slate boardroom) -------- */
+:root{
+  --ink:#17242f;
+  --ink-soft:#33475c;
+  --muted:#5f7285;
+  --brand:#1c3d5d;          /* deep boardroom navy */
+  --brand-dark:#112a44;
+  --brand-ink:#ffffff;
+  --accent:#9a7b24;         /* one restrained metallic accent (brass) */
+  --accent-ink:#ffffff;
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --alt:#edf1f5;            /* cool-grey alt sections */
+  --line:#d5dde5;
+  --font-display:"Fraunces",Georgia,serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:8px;             /* squared boardroom corners */
+  --radius-lg:12px;
+  --hero-bg:#12283f;
+  --hero-ink:#f2f6fa;
+  --footer-bg:#0d1f31;
+  --footer-ink:#dbe5ee;
+}
+
+/* ---------- P1 component variants ---------------------------------------- */
+
+/* Squared, boardroom buttons (overrides the base pill) */
+.btn{border-radius:6px}
+
+/* Header: brand wordmark sits over a thin navy rule */
+.site-header{border-bottom:2px solid var(--brand)}
+.brand small{color:var(--brand)}
+
+/* Hero: deep navy gradient field; kicker in light brass for contrast */
+.hero{background:linear-gradient(155deg,var(--brand-dark) 0%,var(--brand) 78%)}
+.hero .kicker{color:#dcbc66}
+.hero--split figure img{border:1px solid rgba(255,255,255,.22)}
+
+/* Trust strip: items divided like a boardroom agenda */
+.trust-item{padding-left:1.1rem;border-left:1px solid var(--line)}
+.trust-item:first-child{padding-left:0;border-left:0}
+
+/* Service cards: navy top rule — the "grid" signature */
+.card{border-top:3px solid var(--brand)}
+.card h3{color:var(--brand-dark)}
+
+/* Section heads: eyebrow carries a short brass rule */
+.eyebrow{display:flex;align-items:center;gap:.6rem}
+.eyebrow::before{content:"";width:2rem;height:2px;background:var(--accent)}
+
+/* Menu/guidance lists: prices and lead terms in navy */
+.menu-list .item-name{color:var(--brand-dark)}
+
+/* People (where evidenced): squared portraits, navy name */
+.person h3{color:var(--brand-dark)}
+
+/* Footer: hairline brass rule above the footer block */
+.site-footer{border-top:3px solid var(--accent)}

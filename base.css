@@ -1,0 +1,268 @@
+/* ============================================================================
+   ROUND 1 REBUILD — SHARED BASE STYLESHEET (v1, 2026-12-23)
+   Implements the standard section kit ONCE for all 68 waves 1–7 rebuilds.
+   See SYSTEM.md in this folder for the full design.
+
+   ⚠ DO NOT SHIP THIS FILE UNEXTENDED. Every token below defaults to a
+   hot-magenta fallback (#ff00ff). A family archetype sheet (loaded AFTER
+   this file) must define the full token set for the business. If any
+   magenta shows on a built demo, the archetype extension is missing or
+   incomplete — that is the built-in unextended-base alarm.
+
+   Load order in every rebuilt index.html:
+     <link rel="stylesheet" href="base.css">       (copied in from here)
+     <link rel="stylesheet" href="archetype.css">  (family archetype)
+     <link rel="stylesheet" href="styles.css">     (per-business tokens/overrides)
+   ========================================================================== */
+
+/* ---------- Token contract (archetype + business sheets MUST define) ------
+   --ink, --ink-soft, --muted, --brand, --brand-dark, --brand-ink (text on brand),
+   --accent, --accent-ink, --bg, --surface, --alt, --line,
+   --font-display, --font-body, --radius, --radius-lg,
+   --hero-bg, --hero-ink, --footer-bg, --footer-ink
+   ------------------------------------------------------------------------- */
+:root{
+  --ink:#ff00ff; --ink-soft:#ff00ff; --muted:#ff00ff;
+  --brand:#ff00ff; --brand-dark:#ff00ff; --brand-ink:#ffffff;
+  --accent:#ff00ff; --accent-ink:#ff00ff;
+  --bg:#ffffff; --surface:#ffffff; --alt:#ff00ff; --line:#ff00ff;
+  --font-display:Georgia,serif; --font-body:system-ui,sans-serif;
+  --radius:14px; --radius-lg:22px;
+  --hero-bg:#ff00ff; --hero-ink:#ffffff;
+  --footer-bg:#ff00ff; --footer-ink:#ffffff;
+  --wa:#1faa55;               /* WhatsApp brand green — constant, not a token */
+  --wa-dark:#178a44;
+  --header-h:72px;
+  --shadow:0 12px 32px rgba(10,15,25,.12);
+}
+
+/* ---------- Reset / base ------------------------------------------------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--bg);
+  line-height:1.6;font-size:16px;-webkit-text-size-adjust:100%}
+img,svg,video,iframe{max-width:100%;height:auto}
+img{display:block}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0 0 .6em}
+h1{font-size:clamp(2.1rem,5.5vw,3.2rem)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Anchor targets clear the sticky header */
+section[id],div[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
+
+/* ---------- Demo banner --------------------------------------------------- */
+.demo-banner{background:var(--ink);color:var(--bg);text-align:center;
+  font-size:.85rem;padding:.5rem 1rem}
+
+/* ---------- Header / nav --------------------------------------------------- */
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.75rem 1.25rem;position:sticky;top:0;min-height:var(--header-h);
+  background:var(--bg);border-bottom:1px solid var(--line);z-index:50}
+.brand{font-family:var(--font-display);font-weight:700;font-size:1.2rem;
+  color:var(--ink);text-decoration:none}
+.brand small{display:block;font-family:var(--font-body);font-weight:600;
+  font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.site-nav{display:flex;gap:.25rem;align-items:center}
+.site-nav a{color:var(--ink-soft);text-decoration:none;font-weight:600;
+  display:inline-flex;align-items:center;min-height:44px;padding:.4rem .7rem;border-radius:8px}
+.site-nav a:hover{color:var(--brand)}
+.nav-toggle{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer;
+  min-width:48px;min-height:48px;color:var(--ink)}
+.header-cta{display:inline-flex;gap:.5rem;align-items:center}
+
+/* ---------- Buttons (all ≥44px targets) ------------------------------------ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  min-height:48px;padding:.75rem 1.5rem;border-radius:999px;font-weight:700;
+  text-decoration:none;border:2px solid var(--brand);cursor:pointer;font-size:1rem;
+  font-family:var(--font-body);transition:background .15s ease,color .15s ease}
+.btn-primary{background:var(--brand);color:var(--brand-ink)}
+.btn-primary:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn-ghost{color:var(--brand);background:transparent}
+.btn-ghost:hover{background:var(--alt)}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-accent:hover{filter:brightness(1.07)}
+.btn-whatsapp{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn-whatsapp:hover{background:var(--wa-dark);border-color:var(--wa-dark)}
+.btn-sm{min-height:44px;padding:.55rem 1.1rem;font-size:.95rem}
+
+/* ---------- Hero variants (archetype picks one via .hero--*) --------------- */
+.hero{background:var(--hero-bg);color:var(--hero-ink)}
+.hero-inner{max-width:1120px;margin:0 auto;padding:4rem 1.25rem 3.25rem}
+.hero .kicker{font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  font-size:.8rem;color:var(--accent);margin:0 0 .9rem}
+.hero p.lede{font-size:1.15rem;max-width:38em;opacity:.92}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.hero .btn-ghost{color:var(--hero-ink);border-color:var(--hero-ink)}
+/* split: copy left, image right (stacks on mobile) */
+.hero--split .hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center}
+.hero--split figure{margin:0}
+.hero--split img{border-radius:var(--radius-lg);box-shadow:var(--shadow);width:100%;
+  aspect-ratio:4/3;object-fit:cover}
+/* banner: full-bleed image behind a scrim */
+.hero--banner{position:relative}
+.hero--banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero--banner .hero-inner{position:relative;z-index:1;padding-top:6rem;padding-bottom:5rem}
+.hero--banner::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(5,8,12,.72),rgba(5,8,12,.28) 60%,rgba(5,8,12,.05))}
+/* centred: text-only centre with an image band below */
+.hero--centred .hero-inner{text-align:center;padding-bottom:2rem}
+.hero--centred p.lede{margin-left:auto;margin-right:auto}
+.hero--centred .hero-ctas{justify-content:center}
+.hero-band{max-width:1120px;margin:0 auto;padding:0 1.25rem 3rem}
+.hero-band img{border-radius:var(--radius-lg);width:100%;aspect-ratio:21/9;object-fit:cover}
+figure{margin:0}
+figcaption{font-size:.82rem;color:var(--muted);padding-top:.45rem}
+.hero--banner figcaption,.hero--split figcaption{color:inherit;opacity:.75}
+
+/* ---------- Trust strip ------------------------------------------------------ */
+.trust-strip{background:var(--surface);border-bottom:1px solid var(--line)}
+.trust-inner{max-width:1120px;margin:0 auto;padding:1.1rem 1.25rem;
+  display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:center}
+.trust-item{display:flex;flex-direction:column}
+.trust-item strong{font-family:var(--font-display);font-size:1.25rem;color:var(--brand)}
+.trust-item span{font-size:.85rem;color:var(--muted)}
+.trust-note{font-size:.85rem;color:var(--muted);width:100%}
+
+/* ---------- Alert / emergency strip (vet, hospital, gym trial) -------------- */
+.alert-strip{background:var(--brand);color:var(--brand-ink)}
+.alert-inner{max-width:1120px;margin:0 auto;padding:.8rem 1.25rem;display:flex;
+  flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between}
+.alert-strip a{color:inherit;font-weight:800;text-decoration:none;
+  display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- Sections --------------------------------------------------------- */
+.section{padding:3.5rem 1.25rem;max-width:1120px;margin:0 auto}
+.section.alt{background:var(--alt);max-width:none}
+.section.alt>*{max-width:1120px;margin-left:auto;margin-right:auto}
+.section-head{max-width:44em;margin-bottom:1.8rem}
+.section-head p{color:var(--muted)}
+.eyebrow{font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  font-size:.78rem;color:var(--brand);margin:0 0 .5rem}
+
+/* ---------- Cards -------------------------------------------------------------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.35rem}
+.card img{border-radius:calc(var(--radius) - 4px);width:100%;aspect-ratio:16/10;
+  object-fit:cover;margin-bottom:1rem}
+.card h3{margin-bottom:.4rem}
+.card p{color:var(--muted);margin-bottom:0}
+.card .price{font-weight:800;color:var(--brand);font-size:1.05rem}
+/* numbered editorial variant (archetype adds .cards--numbered) */
+.cards--numbered .card{counter-increment:kit-card}
+.cards--numbered{counter-reset:kit-card}
+.cards--numbered .card h3::before{content:counter(kit-card,decimal-leading-zero);
+  display:block;font-family:var(--font-body);font-size:.8rem;font-weight:800;
+  letter-spacing:.12em;color:var(--accent);margin-bottom:.4rem}
+
+/* ---------- Menu / price list (restaurants, salons, clinics) ------------------- */
+.menu-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.menu-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.15rem 1rem;align-items:baseline;
+  padding:.85rem 0;border-bottom:1px dashed var(--line)}
+.menu-list .item-name{font-weight:700;min-width:0}
+.menu-list .item-desc{display:block;font-weight:400;color:var(--muted);font-size:.92rem}
+.menu-list .item-price{font-weight:800;color:var(--brand);white-space:nowrap}
+
+/* ---------- Timetable table (fitness, kids, clinics) --------------------------- */
+.table-wrap{overflow-x:auto}
+table.kit-table{width:100%;border-collapse:collapse;font-size:.98rem}
+table.kit-table th,table.kit-table td{padding:.7rem .8rem;text-align:left;
+  border-bottom:1px solid var(--line)}
+table.kit-table th{font-family:var(--font-display);background:var(--alt)}
+
+/* ---------- Gallery / proof ----------------------------------------------------- */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
+.review{border-left:4px solid var(--accent);margin:0 0 1rem;padding:.4rem 0 .4rem 1rem;
+  color:var(--ink-soft)}
+.review cite{display:block;margin-top:.4rem;font-style:normal;font-weight:700;
+  font-size:.9rem;color:var(--muted)}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+
+/* ---------- People --------------------------------------------------------------- */
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.person{background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.1rem;text-align:left}
+.person img{width:100%;aspect-ratio:1/1;object-fit:cover;
+  border-radius:calc(var(--radius) - 4px);margin-bottom:.8rem}
+.person h3{margin-bottom:.15rem}
+.person p{color:var(--muted);font-size:.92rem;margin:0}
+
+/* ---------- Visit / contact split -------------------------------------------------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.split>*,.hero--split .hero-inner>*{min-width:0}
+.contact-form>*{min-width:0}
+.contact-lines{list-style:none;margin:0 0 1.2rem;padding:0;display:grid;gap:.55rem}
+.contact-lines li{min-width:0}
+.contact-lines a{font-weight:700;text-decoration:none;display:inline-flex;
+  align-items:center;min-height:44px;overflow-wrap:anywhere}
+.contact-lines .label{display:block;font-size:.78rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- Proposal form ----------------------------------------------------------- */
+.contact-form{display:grid;gap:.95rem;max-width:560px}
+.contact-form label{display:grid;gap:.35rem;font-weight:600}
+.contact-form input,.contact-form textarea,.contact-form select{
+  padding:.75rem;border:1px solid var(--line);border-radius:10px;font:inherit;
+  font-size:16px;min-height:48px;background:var(--surface);color:var(--ink);
+  width:100%;min-width:0}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{
+  outline:3px solid var(--accent);outline-offset:1px;border-color:var(--brand)}
+.form-note{color:var(--muted);font-size:.88rem;margin:0}
+.form-note.sent{color:var(--brand);font-weight:700}
+
+/* ---------- Sticky mobile CTA bar ------------------------------------------------------ */
+.mobile-cta{display:none}
+@media (max-width:640px){
+  .mobile-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:var(--surface);border-top:1px solid var(--line);
+    padding:.5rem;gap:.5rem}
+  .mobile-cta .btn{flex:1;min-height:52px}
+  body{padding-bottom:68px}
+}
+
+/* ---------- Footer ---------------------------------------------------------------------- */
+.site-footer{background:var(--footer-bg);color:var(--footer-ink);
+  text-align:center;padding:2.5rem 1rem;font-size:.92rem}
+.site-footer a{color:inherit;font-weight:700}
+.site-footer .concept-note{opacity:.85}
+
+/* ---------- Reveal animations (.js-scoped, no-JS safe) ---------------------------------- */
+/* Content is VISIBLE by default. Only when base.js adds .js to <html> do
+   reveal elements start hidden — no-JS visitors and crawlers see everything. */
+.js .reveal{opacity:0;transform:translateY(14px);
+  transition:opacity .55s ease,transform .55s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Responsive --------------------------------------------------------------------- */
+@media (max-width:900px){
+  .hero--split .hero-inner{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .site-nav{display:none;flex-direction:column;align-items:stretch;position:absolute;
+    right:1rem;top:calc(var(--header-h) - 6px);background:var(--bg);
+    border:1px solid var(--line);border-radius:var(--radius);padding:.6rem;
+    box-shadow:var(--shadow);min-width:200px}
+  .site-nav.open{display:flex}
+  .site-nav a{width:100%}
+  .header-cta{display:none}
+  .hero-inner{padding:3rem 1.1rem 2.5rem}
+  .section{padding:2.6rem 1.1rem}
+}
+@media (max-width:480px){
+  .cards,.gallery,.people,.reviews{grid-template-columns:1fr}
+  .hero-ctas .btn{width:100%}
+  .contact-form{max-width:none}
+  .trust-inner{gap:.8rem 1.5rem}
+}
